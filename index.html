@@ -3,81 +3,408 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>StandKu — Zahrah (244311060 | TRPL 3A)</title>
+  <title>StandKu — Case Study &amp; Prototipe UI/UX | Zahrah (244311060)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      background: #2b2118;
+      background: #231a12;
       color: #f7f1e8;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      line-height: 1.55;
     }
     header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       padding: 12px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      background: #3a2c20;
+      gap: 10px;
+      background: rgba(43, 33, 24, 0.95);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid #574332;
     }
-    h1 {
-      font-size: 15px;
-      font-weight: 600;
-    }
-    .meta {
-      font-size: 12px;
-      color: #d6c5b3;
-      margin-top: 2px;
-    }
-    .actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    a {
-      color: #2b2118;
+    .brand h1 { font-size: 15px; font-weight: 700; color: #f7f1e8; }
+    .meta { font-size: 12px; color: #d6c5b3; margin-top: 2px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    a.btn {
+      color: #231a12;
       background: #e6ccb2;
       text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       padding: 8px 12px;
       border-radius: 8px;
       white-space: nowrap;
     }
-    a.secondary {
+    a.btn.secondary {
       background: transparent;
       color: #e6ccb2;
       border: 1px solid #8c6d53;
     }
-    iframe {
-      flex: 1;
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 20px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #3a2c20 0%, #2b2118 100%);
+      border: 1px solid #574332;
+      border-radius: 16px;
+      padding: 26px 24px;
+      margin-bottom: 24px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #231a12;
+      background: #ddb892;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 14px;
+      color: #e6d8c8;
+      max-width: 780px;
+    }
+    .stats {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .stat {
+      background: #231a12;
+      border: 1px solid #574332;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat strong { display: block; font-size: 18px; color: #e6ccb2; }
+    .stat span { font-size: 12px; color: #cbb6a1; }
+    section.block { margin-bottom: 28px; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sec-head h3 { font-size: 18px; color: #f7f1e8; }
+    .sec-head span { font-size: 12px; color: #cbb6a1; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: #2f2319;
+      border: 1px solid #574332;
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #e6ccb2;
+      background: #463527;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .card h4 { font-size: 15px; margin-bottom: 6px; color: #fff7ee; }
+    .card p, .card li { font-size: 13px; color: #e8dacb; }
+    .card ul { padding-left: 17px; margin-top: 4px; }
+    .card li + li { margin-top: 4px; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #574332;
+      border-radius: 12px;
+      background: #2f2319;
+    }
+    table {
       width: 100%;
-      min-height: calc(100vh - 64px);
+      min-width: 680px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #49382a;
+    }
+    th {
+      background: #3d2e22;
+      color: #f3e2cf;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: 0; }
+    td.row-label { font-weight: 700; color: #e6ccb2; width: 150px; }
+    .embed-shell {
+      border: 1px solid #574332;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #1b140e;
+    }
+    iframe {
+      display: block;
+      width: 100%;
+      height: 80vh;
+      min-height: 520px;
       border: 0;
-      background: #1f1812;
+    }
+    footer {
+      text-align: center;
+      padding: 18px 20px 28px;
+      font-size: 12px;
+      color: #bfa992;
+      border-top: 1px solid #3f3023;
+      margin-top: 16px;
     }
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <h1>StandKu — Prototipe UI/UX</h1>
+    <div class="brand">
+      <h1>StandKu — UI/UX Case Study &amp; Prototipe</h1>
       <p class="meta">Zahrah · NIM 244311060 · TRPL 3A</p>
     </div>
     <div class="actions">
-      <a id="btnDesign" class="secondary" target="_blank" rel="noopener">
-        Lihat Kanvas
-      </a>
-      <a id="btnProto" target="_blank" rel="noopener">
-        Buka Prototipe
-      </a>
+      <a class="btn secondary" href="#proto-section">Coba Prototipe</a>
+      <a id="btnBoard" class="btn secondary" target="_blank" rel="noopener">Lihat FigJam</a>
+      <a id="btnDesign" class="btn secondary" target="_blank" rel="noopener">Lihat Kanvas</a>
+      <a id="btnProto" class="btn" target="_blank" rel="noopener">Buka Fullscreen</a>
     </div>
   </header>
-  <iframe id="figmaEmbed" allowfullscreen></iframe>
+
+  <main>
+    <section class="hero">
+      <span class="pill">UI/UX Design Process · Stand &amp; UMKM Kuliner</span>
+      <h2>Menyederhanakan Pengelolaan Stand, Stok, dan Pemilihan Menu di Jam Sibuk</h2>
+      <p>
+        StandKu dirancang dari observasi lapangan pada tiga pelaku usaha kuliner (pentol, bolen,
+        dan kopi) serta analisis kompetitor aplikasi kasir. Fokus utamanya adalah tampilan yang
+        ringkas, kontras jelas di berbagai kondisi cahaya, istilah sehari-hari, dan alur pesan
+        cepat tanpa membingungkan penjual maupun pembeli.
+      </p>
+      <div class="stats">
+        <div class="stat"><strong>3 Narasumber</strong><span>Observasi UMKM lapangan</span></div>
+        <div class="stat"><strong>3 Kompetitor</strong><span>Majoo, Olsera, Kasir Pintar</span></div>
+        <div class="stat"><strong>5 HMW Board</strong><span>HMW 2 s.d. HMW 6 di FigJam</span></div>
+        <div class="stat"><strong>v1 Interaktif</strong><span>Login, Admin &amp; Katalog</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <h3>1. Observasi Lapangan</h3>
+        <span>Ringkasan temuan 3 narasumber di FigJam</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">Narasumber 1 · Penjual Pentol</span>
+          <h4>Cepat, Praktis, &amp; Fokus Offline</h4>
+          <ul>
+            <li>Menjual variasi pentol jamur, original besar/kecil, serta tahu dan siomay.</li>
+            <li>Pembeli umumnya langsung menyebut nominal harga (misalnya Rp10.000 campur), bukan nama menu.</li>
+            <li>Saat pembeli menumpuk 7–8 orang, penjual memilih melayani cepat dan mengurangi obrolan; belum memakai aplikasi pesan antar.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Narasumber 2 · Haidir (Penjual Bolen)</span>
+          <h4>Best Seller &amp; Pesanan Besar</h4>
+          <ul>
+            <li>Rutin merekomendasikan varian best seller (bolen cokelat dan keju) saat pembeli bingung memilih.</li>
+            <li>Mengutamakan kualitas, kebersihan, dan kerapian; menerima pesanan besar hingga sekitar 60 pcs.</li>
+            <li>Belum memakai aplikasi pesan antar daring; sebagian pesanan diantar langsung ke pelanggan.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Narasumber 3 · Yera (Penjual Coffee)</span>
+          <h4>Varian Coffee / Non-Coffee &amp; WA</h4>
+          <ul>
+            <li>Menyediakan pilihan coffee dan non-coffee serta mengenalkan menu baru lewat katalog media sosial.</li>
+            <li>Mengkoordinasikan stok kopi dan cup yang habis melalui WhatsApp.</li>
+            <li>Menerima pesanan pelanggan tetap lewat WhatsApp sekaligus melayani pembeli langsung di tempat.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <h3>2. Competitive Analysis</h3>
+        <span>Perbandingan fitur POS yang dicatat pada papan riset</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspek</th>
+              <th>Majoo</th>
+              <th>Olsera</th>
+              <th>Kasir Pintar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-label">Produk</td>
+              <td>Aplikasi all-in-one: kasir, absensi karyawan, dan toko online (Android, iOS, Windows).</td>
+              <td>POS berbasis cloud dengan fitur omnichannel dan toko online terhubung ke kasir.</td>
+              <td>POS dengan manajemen barang, supplier, pelanggan, promosi, PPOB, dan mode offline.</td>
+            </tr>
+            <tr>
+              <td class="row-label">Layanan</td>
+              <td>Level akses karyawan sesuai peran, akun trial, bantuan migrasi data, dan integrasi e-commerce.</td>
+              <td>CRM bawaan, manajemen karyawan, dan inventaris standar.</td>
+              <td>Manajemen stok, stok opname, utang-piutang, laporan pajak, dan laporan usaha.</td>
+            </tr>
+            <tr>
+              <td class="row-label">Harga (catatan papan)</td>
+              <td>Tiga paket berlangganan (nominal pasti belum diverifikasi di papan).</td>
+              <td>Nominal pasti belum tercantum; perlu dicek di situs resmi.</td>
+              <td>Tersedia versi gratis; catatan papan menyebut Pro Rp55.000/bulan tanpa biaya per cabang.</td>
+            </tr>
+            <tr>
+              <td class="row-label">Keunggulan</td>
+              <td>Paket lengkap, multi-platform, serta dukungan migrasi dan hotline.</td>
+              <td>Toko online + CRM bawaan; tetap andal saat internet lemah.</td>
+              <td>Ada opsi gratis, bisa offline, serta fitur PPOB dan laporan utang-piutang.</td>
+            </tr>
+            <tr>
+              <td class="row-label">Kelemahan</td>
+              <td>Keluhan error/CS di ulasan, biaya lebih tinggi dari opsi gratis, dan paket kurang fleksibel.</td>
+              <td>Bergantung pada pembaruan aplikasi dan harga kurang transparan.</td>
+              <td>Rating dashboard App Store rendah (2,0/5 dari 22 rating di catatan papan) dan peran staf dasar.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <h3>3. How Might We (HMW) &amp; Ideation</h3>
+        <span>Rumusan pertanyaan inti dari papan FigJam</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag">HMW 2 · Tampilan Ringkas</span>
+          <p>How might we menyederhanakan tampilan aplikasi agar tidak terasa padat dan mempermudah bagi pengguna?</p>
+          <ul>
+            <li>Urutkan fitur terpenting di atas dan sembunyikan fitur tambahan di menu sekunder/tab.</li>
+            <li>Kurangi jumlah langkah ke tujuan utama dan tampilkan pengingat stok menipis (pentol kecil, kopi, cup).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">HMW 3 · Keterbacaan</span>
+          <p>HMW meningkatkan keterbacaan informasi penting agar tetap jelas di berbagai ukuran layar.</p>
+          <ul>
+            <li>Prioritaskan ukuran font besar untuk info penting dengan kontras latar dan teks yang nyaman.</li>
+            <li>Sediakan tombol/label "Habis" per produk agar pembeli tahu stok kosong sebelum memesan.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">HMW 4 · Bahasa &amp; Ikon</span>
+          <p>How Might We menyederhanakan proses pemilihan fitur dengan ikon atau label yang mudah dipahami?</p>
+          <ul>
+            <li>Gunakan bahasa sehari-hari (misalnya "Barang Habis", bukan "Manajemen Inventori").</li>
+            <li>Batasi menu utama ke fitur yang paling sering dipakai dengan warna dan ikon yang konsisten.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">HMW 5 · Lokasi Cepat</span>
+          <p>How Might We menciptakan pengalaman input lokasi tujuan yang lebih nyaman dan cepat?</p>
+          <ul>
+            <li>Deteksi lokasi awal lewat GPS dengan pin yang bisa digeser serta tombol lokasi terakhir kali.</li>
+            <li>Tambahkan kolom patokan singkat (misalnya "depan gang, pagar hijau") untuk titik di luar peta.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">HMW 6 · Pilih Menu di Jam Sibuk</span>
+          <p>HMW membantu dan mempermudah pembeli dalam menentukan menu kopi yang sesuai tanpa kebingungan di jam sibuk?</p>
+          <ul>
+            <li>Tampilkan "Menu Paling Laris Hari Ini" (3 menu dalam 2 jam terakhir), label Best Seller, dan pesan ulang.</li>
+            <li>Kelompokkan coffee vs non-coffee, filter budget "Uang Pas", serta tag "Ramah Anak" atau "Light Coffee".</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <h3>4. Prioritization Idea</h3>
+        <span>Pemetaan ide berdasarkan dampak (Impact) dan usaha (Effort)</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">High Impact · Low Effort</span>
+          <h4>Prioritas Utama (Quick Wins)</h4>
+          <ul>
+            <li>Prioritaskan font besar untuk informasi penting dan pakai bahasa formal/mudah dipahami.</li>
+            <li>Gunakan kontras tinggi (hitam di atas latar terang) serta penyesuaian kontras siang/malam.</li>
+            <li>Gunakan ikon dengan metafora visual yang akrab (motor, mobil, tas, amplop).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">High Impact · High Effort</span>
+          <h4>Pengembangan Tahap Lanjut</h4>
+          <ul>
+            <li>Rekomendasi fitur populer berdasarkan aktivitas pengguna dan pencarian cepat (quick search).</li>
+            <li>Lokasi awal otomatis dari GPS yang bisa digeser lewat pin di peta.</li>
+            <li>Modul dinamis "Menu Paling Laris Hari Ini" dari 3 pesanan terbanyak dalam 2 jam terakhir.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Supporting Improvements</span>
+          <h4>Kejelasan Katalog &amp; Stok</h4>
+          <ul>
+            <li>Aturan hierarki teks (judul, subjudul, isi), foto produk jelas, dan label kata singkat.</li>
+            <li>Tombol/status "Habis" per produk, kategori coffee vs non-coffee, dan blok kecil "Promo &amp; Info Singkat".</li>
+            <li>Opsi pre-order lewat WhatsApp atau aplikasi sebelum datang ke lapak yang ramai.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="proto-section" class="block">
+      <div class="sec-head">
+        <h3>5. Prototipe Interaktif StandKu</h3>
+        <span>Alur v1: Login, Registrasi, Dashboard, Stand, Produk, Pengguna &amp; Home</span>
+      </div>
+      <div class="embed-shell">
+        <iframe id="figmaEmbed" allowfullscreen></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    StandKu UI/UX Case Study · Zahrah (NIM 244311060 · TRPL 3A) · 2026
+  </footer>
+
   <script>
     const hostWeb = "www." + "figma" + ".com";
     const hostEmbed = "embed." + "figma" + ".com";
@@ -87,7 +414,11 @@
       "&scaling=scale-down&content-scaling=fixed" +
       "&page-id=1%3A2107&starting-point-node-id=27%3A24";
     const designQuery = "?node-id=1-2107&t=ABQ2KRv1CQsbfkBV-1";
+    const boardPath = "/iwEDJMDyogSi9g8Y4muU8q/tugas-ui-ux";
+    const boardQuery = "?node-id=0-1&t=LVY8AvDf5rRhmQmy-1";
 
+    document.getElementById("btnBoard").href =
+      "https://" + hostWeb + "/board" + boardPath + boardQuery;
     document.getElementById("btnDesign").href =
       "https://" + hostWeb + "/design" + filePath + designQuery;
     document.getElementById("btnProto").href =
