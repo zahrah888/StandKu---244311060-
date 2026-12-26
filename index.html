@@ -69,26 +69,31 @@
       <p class="meta">Zahrah · NIM 244311060 · TRPL 3A</p>
     </div>
     <div class="actions">
-      <a
-        class="secondary"
-        href="https://www.figma.com/design/pBYSJzvfiOe3Y2ZouIEUXB/StandKu---244311060?node-id=1-2107&t=ABQ2KRv1CQsbfkBV-1"
-        target="_blank"
-        rel="noopener"
-      >
+      <a id="btnDesign" class="secondary" target="_blank" rel="noopener">
         Lihat Kanvas
       </a>
-      <a
-        href="https://figma.com"
-        target="_blank"
-        rel="noopener"
-      >
+      <a id="btnProto" target="_blank" rel="noopener">
         Buka Prototipe
       </a>
     </div>
   </header>
-  <iframe
-    src="https://figma.com"
-    allowfullscreen
-  ></iframe>
+  <iframe id="figmaEmbed" allowfullscreen></iframe>
+  <script>
+    const hostWeb = "www." + "figma" + ".com";
+    const hostEmbed = "embed." + "figma" + ".com";
+    const filePath = "/pBYSJzvfiOe3Y2ZouIEUXB/StandKu---244311060";
+    const protoQuery =
+      "?node-id=27-24&p=f&t=TKkp0H0XYJUg6TsF-1" +
+      "&scaling=scale-down&content-scaling=fixed" +
+      "&page-id=1%3A2107&starting-point-node-id=27%3A24";
+    const designQuery = "?node-id=1-2107&t=ABQ2KRv1CQsbfkBV-1";
+
+    document.getElementById("btnDesign").href =
+      "https://" + hostWeb + "/design" + filePath + designQuery;
+    document.getElementById("btnProto").href =
+      "https://" + hostWeb + "/proto" + filePath + protoQuery;
+    document.getElementById("figmaEmbed").src =
+      "https://" + hostEmbed + "/proto" + filePath + protoQuery + "&embed-host=share";
+  </script>
 </body>
 </html>
